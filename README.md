@@ -18,20 +18,43 @@
 
 ## 시작하기
 
+### 준비물
+
+- [Git](https://git-scm.com)
+- [Bun](https://bun.sh) 1.3.6 이상 (`bun -v`로 확인). 설치되어 있지 않으면 [설치 안내](https://bun.sh/docs/installation)를 따릅니다.
+- [Node.js](https://nodejs.org) 20.9 이상 (`node -v`로 확인). Next.js가 요구합니다.
+
+### 설치와 실행
+
 ```bash
+git clone https://github.com/hyokyung-go/todo-tutorial.git
+cd todo-tutorial
 bun install
 bun dev
 ```
 
-개발 서버는 기본적으로 [http://localhost:3000](http://localhost:3000) 에서 열립니다.
+터미널에 `Ready`가 나오면 브라우저에서 [http://localhost:3000](http://localhost:3000) 을 엽니다. 3000번 포트가 사용 중이면 Next.js가 다른 포트를 골라 터미널에 알려 주니, 출력된 주소를 열면 됩니다. 서버를 끄려면 터미널에서 `Ctrl+C`를 누릅니다.
 
-자주 쓰는 스크립트:
+### 잘 설치됐는지 확인
 
 ```bash
+bun run typecheck
+bun run lint
+bun run test
+```
+
+세 명령이 모두 오류 없이 끝나면 준비가 끝난 것입니다.
+
+### 자주 쓰는 스크립트
+
+```bash
+bun dev            # 개발 서버 (Turbopack)
 bun run build      # 프로덕션 빌드
-bun run start      # 빌드 결과 실행
+bun run start      # 빌드 결과 실행 (먼저 build 필요)
 bun run lint       # ESLint
 bun run typecheck  # tsc --noEmit
+bun run test       # 테스트 한 번 실행 (Vitest)
+bun run test:watch # 테스트 감시 모드
 bun run format     # Prettier 포맷팅
 ```
 
